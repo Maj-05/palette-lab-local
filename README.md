@@ -2,7 +2,7 @@
 
 给 YSM 像素贴图和逐帧动画统一配色的本地工具。示例「晶核」由代码手绘。无运行时依赖，无上传、遥测或自动保存。只在主动点击复制或下载时写出结果。
 
-用新版 Chromium 直接打开 index.html，或在本目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问 http://127.0.0.1:8000/ 。页面载入后可断网使用。需要 CompressionStream 和 DecompressionStream。剪贴板受限时可手动复制。
+无需构建。在本目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，用新版 Chromium 访问 http://127.0.0.1:8000/ 。页面载入后可断网使用。需要 CompressionStream 和 DecompressionStream。剪贴板受限时可手动复制。
 
 1. 选择 PNG。初始取频率最高的四种颜色，数量不足时全部取用。
 2. 点击高频色追加，或用选色器和 #RRGGBB 输入框编辑，回车或移开焦点生效。保留 1 至 16 个色位，允许重复。
@@ -17,6 +17,6 @@
 
 ## 复验
 
-运行 `node --test`。浏览器测试需 Python 3、Playwright、Pillow 和 /usr/bin/chromium，运行 `python3 browser_test.py`。脚本在回环地址启动临时静态服务，页面载入后将浏览器上下文设为离线。使用合成图验证三个视口、文件选择、频率、键盘编辑、失败回退、剪贴板、JSON 下载和 PNG 逐像素结果。仅在隔离环境中运行测试脚本，测试 Chromium 禁用沙箱。
+CI 在 Windows 和 Ubuntu 上使用 Node.js 22、24 运行 `node --test core.test.js`。未验证 file://、其他浏览器或真实模型贴图。浏览器测试需 Python 3、Playwright、Pillow 和 /usr/bin/chromium，运行 `python3 browser_test.py`。脚本在回环地址启动临时静态服务，页面载入后将浏览器上下文设为离线。使用合成图验证三个视口、文件选择、频率、键盘编辑、失败回退、剪贴板、JSON 下载和 PNG 逐像素结果。仅在隔离环境中运行测试脚本，测试 Chromium 禁用沙箱。
 
 MIT
