@@ -1,0 +1,20 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {count,mapPixels}=require('./core')
+const p=new Uint8ClampedArray([7,4,8,0,1,0,0,1,1,0,0,255,0,0,0,100])
+test('visible frequencies and ties',()=>{
+  assert.deepEqual(count(p),{total:3,rows:[[65536,2],[0,1]]})
+  assert.deepEqual(count(p.slice(8)).rows,[[0,1],[65536,1]])
+})
+test('first match, hidden RGB and alpha',()=>{
+  assert.deepEqual([...mapPixels(p,['#020000','#000000'])],[7,4,8,0,2,0,0,1,2,0,0,255,0,0,0,100])
+  assert.equal(p[4],1)
+})
+test('bounds',()=>{
+  for(const colors of [[],Array(17).fill('#ffffff'),['red']])assert.throws(()=>mapPixels(p,colors))
+  assert.throws(()=>count(p.slice(0,4)))
+  const pixels=new Uint8Array(65537*4)
+  for(let i=0;i<=65536;i++)pixels.set([i>>16,i>>8,i,255],4*i)
+  assert.equal(count(pixels.slice(4)).rows.length,65536)
+  assert.throws(()=>count(pixels))
+})
